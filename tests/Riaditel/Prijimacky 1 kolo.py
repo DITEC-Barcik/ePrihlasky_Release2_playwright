@@ -136,7 +136,7 @@ def test_prijimacky_odoslanie_sprav(page: Page, person_data) -> None:
     prijimacky.zmen_odbor_1_kolo()
     prijimacky.click_on_menu_sprava_prihlasok()
     prijimacky.click_on_menu_prijimacky()
-    prijimacky.zorad_prihlasky()
+    prijimacky.vyhladaj_ziaka(data.meno, data.priezvisko)
     prijimacky.click_on_uprava_prihlasky()
 
     _expect_text(
@@ -185,7 +185,7 @@ def test_prijimacky_odoslanie_sprav(page: Page, person_data) -> None:
 
     prijimacky.click_on_spat_na_prijimacky()
     prijimacky.zmen_odbor_1_kolo()
-    prijimacky.zorad_prihlasky()
+    prijimacky.vyhladaj_ziaka(data.meno, data.priezvisko)
 
     _expect_visible(
         page.locator("div.riaditel-prijimacky-cell.komunikacia-cell").locator("div").nth(2),
@@ -221,7 +221,7 @@ def test_prijimacky_odoslanie_sprav(page: Page, person_data) -> None:
     prijimacky.click_on_menu_sprava_prihlasok()
     prijimacky.zmen_odbor_1_kolo()
     prijimacky.click_on_menu_prijimacky()
-    prijimacky.zorad_prihlasky()
+    prijimacky.vyhladaj_ziaka(data.meno, data.priezvisko)
 
     prijimacky.stiahni_pozvanku()
     prijimacky.stiahni_body()

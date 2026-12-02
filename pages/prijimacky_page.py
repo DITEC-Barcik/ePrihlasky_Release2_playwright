@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 
 
@@ -87,6 +87,26 @@ class Prijimacky(BasePage):
             self.page.locator("button.btn-zoradit:visible"),
             "Zoradiť prihlášky"
         )
+
+    def vyhladaj_ziaka(self, meno: str, priezvisko: str):
+        vybrat = self.page.get_by_role("button", name="Vybrať").filter(visible=True)
+        # Hľadanie spustené pred načítaním zoznamu sa prepíše plným zoznamom.
+        expect(vybrat.first, "Zoznam prijímačiek sa nenačítal.").to_be_visible(timeout=60000)
+        self.page.wait_for_load_state("networkidle")
+        self._safe_fill(
+            self.page.locator("#prijimacky-fulltext-input"),
+            f"{meno} {priezvisko}",
+            "Vyhľadávanie žiaka"
+        )
+        self._safe_click(
+            self.page.locator("#prijimacky-fulltext-input-button"),
+            "Hľadať"
+        )
+        self.page.wait_for_load_state("networkidle")
+        expect(
+            vybrat,
+            f'Vyhľadávanie "{meno} {priezvisko}" nevrátilo práve jednu prihlášku.'
+        ).to_have_count(1)
 
     def click_on_uprava_prihlasky(self):
         self._open_vybrat_menu()
