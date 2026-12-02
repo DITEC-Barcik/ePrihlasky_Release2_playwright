@@ -97,7 +97,7 @@ class PapierovaPrihlaskaMS(BasePage):
             "Krajina"
         )
         self._safe_click(
-            self.page.locator("#adresaTPKrajina").get_by_text(self.KRAJINA_LABEL, exact=True),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name=self.KRAJINA_LABEL, exact=True),
             "Slovenská republika"
         )
 

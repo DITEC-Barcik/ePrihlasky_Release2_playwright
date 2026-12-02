@@ -79,7 +79,7 @@ class PapierovaPrihlaskaZS(BasePage):
             "Krajina trvalého pobytu"
         )
         self._safe_click(
-            self.page.get_by_text(self.KRAJINA_TRVALEHO_POBYTU_LABEL),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name=self.KRAJINA_TRVALEHO_POBYTU_LABEL, exact=True),
             "Indická republika"
         )
 
@@ -110,7 +110,7 @@ class PapierovaPrihlaskaZS(BasePage):
             "Krajina korešpondenčnej adresy"
         )
         self._safe_click(
-            self.page.locator("#adresaZAKrajina").get_by_text(self.KRAJINA_KORESPONDENCNEJ_ADRESY_LABEL, exact=True),
+            self.page.locator("#adresaZAKrajina").get_by_role("option", name=self.KRAJINA_KORESPONDENCNEJ_ADRESY_LABEL, exact=True),
             "Slovenská republika - korešpondenčná adresa"
         )
 

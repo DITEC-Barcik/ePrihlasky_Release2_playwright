@@ -53,11 +53,11 @@ def _expect_ms_suhrn(page: Page, data, helper: Helper, den: str, mesiac: str, ro
         "Prvej SNR 33/23, 90701, Myjava, Slovenská republika",
         "Chýba trvalý pobyt dieťaťa."
     )
-    _expect_text(
+    # Podľa analýzy sa obvyklý pobyt zobrazuje len ak je iný ako trvalý pobyt.
+    expect(
         page.locator("#dietaAdresaObvyklehoPobytuSuhrn"),
-        "Prvej SNR 33/23, 90701, Myjava, Slovenská republika",
-        "Chýba obvyklý pobyt dieťaťa."
-    )
+        "Obvyklý pobyt zhodný s TP sa nemá zobrazovať."
+    ).to_have_text("-")
     _expect_text(page.locator("#dpDietataMsCelodennaVychova"), "Celodennú výchovu a vzdelávanie", "Chýba typ výchovy.")
     _expect_text(page.locator("#dpDietataSVVPotreby"), "Nie", "Chýba údaj o ŠVVP.")
     _expect_text(page.locator("#dpDietataSVVPotrebySNadanim"), "Nie", "Chýba údaj o nadaní.")

@@ -87,7 +87,7 @@ class PrihlaskaZS(BasePage):
             "Krajina"
         )
         self._safe_click(
-            self.page.locator("#adresaTPKrajina").get_by_text(self.KRAJINA_LABEL, exact=True),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name=self.KRAJINA_LABEL, exact=True),
             "Slovenská republika"
         )
 
@@ -145,17 +145,13 @@ class PrihlaskaZS(BasePage):
         self._click_dalej("Ďalej - krok SVVP")
 
     def step_3_vyber_skoly(self, nazov_skoly: str):
-        self._safe_check(
-            self.page.get_by_role("radio", name="Hľadať podľa názvu školy"),
-            "Hľadať podľa názvu školy"
-        )
         self._safe_fill(
-            self.page.get_by_role("textbox", name="Názov školy alebo jej adresa *"),
+            self.page.get_by_role("combobox", name="Hľadať školu, obec alebo adresu"),
             nazov_skoly,
-            "Názov školy alebo jej adresa"
+            "Hľadať školu, obec alebo adresu"
         )
         self._safe_click(
-            self.page.get_by_role("button", name="Hľadať"),
+            self.page.get_by_role("button", name="Hľadať", exact=True),
             "Hľadať"
         )
         self._safe_click(
@@ -177,7 +173,7 @@ class PrihlaskaZS(BasePage):
             "Krajina korešpondenčnej adresy"
         )
         self._safe_click(
-            self.page.locator("#zastupca1InaAdresaKrajina").get_by_text(self.KRAJINA_LABEL, exact=True),
+            self.page.locator("#zastupca1InaAdresaKrajina").get_by_role("option", name=self.KRAJINA_LABEL, exact=True),
             "Slovenská republika"
         )
         self._safe_fill(

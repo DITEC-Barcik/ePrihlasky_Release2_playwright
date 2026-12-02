@@ -1,4 +1,4 @@
-﻿from playwright.sync_api import Page
+﻿from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 
 
@@ -130,7 +130,7 @@ class PrihlaskaSS(BasePage):
             "Krajina"
         )
         self._safe_click(
-            self.page.locator("#adresaTPKrajina").get_by_text("Slovenská republika", exact=True),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name="Slovenská republika", exact=True),
             "Slovenská republika"
         )
 
@@ -173,16 +173,19 @@ class PrihlaskaSS(BasePage):
         )
         self._click_dalej("Ďalej - krok SVVP")
 
-    def step_3_vyber_skoly(self, nazov: str):
+    def _vyhladaj_skolu(self, nazov: str):
         self._safe_fill(
-            self.page.locator("#fulltext-input-SS"),
+            self.page.get_by_role("combobox", name="Hľadať školu, obec alebo adresu"),
             nazov,
-            "Názov školy alebo jej adresa"
+            "Hľadať školu, obec alebo adresu"
         )
         self._safe_click(
-            self.page.locator("#fulltext-input-SS-button"),
+            self.page.get_by_role("button", name="Hľadať", exact=True),
             "Hľadať školu"
         )
+
+    def step_3_vyber_skoly(self, nazov: str):
+        self._vyhladaj_skolu(nazov)
         self._safe_click(
             self.page.locator("button.pridat-do-prihlasky").nth(3),
             "Pridať školu do prihlášky"
@@ -198,15 +201,7 @@ class PrihlaskaSS(BasePage):
         self._click_dalej("Ďalej - výber školy 2")
 
     def step_3_vyber_skoly_1_kolo(self, nazov: str):
-        self._safe_fill(
-            self.page.locator("#fulltext-input-SS"),
-            nazov,
-            "Názov školy alebo jej adresa"
-        )
-        self._safe_click(
-            self.page.locator("#fulltext-input-SS-button"),
-            "Hľadať školu"
-        )
+        self._vyhladaj_skolu(nazov)
         self._safe_click(
             self.page.locator("button.pridat-do-prihlasky").nth(3),
             "Pridať školu do prihlášky"
@@ -235,7 +230,7 @@ class PrihlaskaSS(BasePage):
             "Krajina korešpondenčnej adresy"
         )
         self._safe_click(
-            self.page.locator("#zastupca1InaAdresaKrajina").get_by_text("Slovenská republika", exact=True),
+            self.page.locator("#zastupca1InaAdresaKrajina").get_by_role("option", name="Slovenská republika", exact=True),
             "Slovenská republika"
         )
         self._safe_fill(
@@ -282,82 +277,32 @@ class PrihlaskaSS(BasePage):
         )
         self._click_dalej("Ďalej - návšteva školy")
 
+    def _vypln_znamky_rocnika(self, rocnik: int, spravanie: str, anglictina: str):
+        self._safe_select(
+            self.page.get_by_label(f"Hodnotenie pre: Správanie ({rocnik}. ročník)"),
+            spravanie,
+            f"Správanie {rocnik}. ročník"
+        )
+        self._safe_select(
+            self.page.get_by_label(f"Hodnotenie pre: Prvý cudzí jazyk - Anglický jazyk ({rocnik}. ročník)"),
+            anglictina,
+            f"Anglický jazyk {rocnik}. ročník"
+        )
+        odstranit = self.page.get_by_role("button", name="Odstrániť predmet:").filter(visible=True)
+        # Ostatné predmety sa odstránia, ponechá sa správanie a anglický jazyk.
+        while odstranit.count() > 2:
+            pocet = odstranit.count()
+            self._safe_click(odstranit.nth(2), f"Odstrániť predmet z {rocnik}. ročníka")
+            expect(odstranit).to_have_count(pocet - 1)
+
     def step_6_znamky(self):
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-1-1"),
-            "30",
-            "Hodnotenie 6. ročník - 1"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-1-2"),
-            "1",
-            "Hodnotenie 6. ročník - 2"
-        )
-        for _ in range(17):
-            self._safe_click(
-                self.page.locator("button.btn-odstranit:visible").nth(2),
-                "Odstrániť predmet zo 6. ročníka"
-            )
-
-        self._safe_click(
-            self.page.get_by_text("7. ročník", exact=True),
-            "7. ročník"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-2-1"),
-            "31",
-            "Hodnotenie 7. ročník - 1"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-2-2"),
-            "3",
-            "Hodnotenie 7. ročník - 2"
-        )
-        for _ in range(17):
-            self._safe_click(
-                self.page.locator("button.btn-odstranit:visible").nth(2),
-                "Odstrániť predmet zo 7. ročníka"
-            )
-
-        self._safe_click(
-            self.page.get_by_text("8. ročník", exact=True),
-            "8. ročník"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-3-1"),
-            "29",
-            "Hodnotenie 8. ročník - 1"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-3-2"),
-            "2",
-            "Hodnotenie 8. ročník - 2"
-        )
-        for _ in range(17):
-            self._safe_click(
-                self.page.locator("button.btn-odstranit:visible").nth(2),
-                "Odstrániť predmet z 8. ročníka"
-            )
-
-        self._safe_click(
-            self.page.get_by_text("9. ročník", exact=True),
-            "9. ročník"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-4-1"),
-            "29",
-            "Hodnotenie 9. ročník - 1"
-        )
-        self._safe_select(
-            self.page.locator("#select-hodnotenie-4-2"),
-            "1",
-            "Hodnotenie 9. ročník - 2"
-        )
-        for _ in range(17):
-            self._safe_click(
-                self.page.locator("button.btn-odstranit:visible").nth(2),
-                "Odstrániť predmet z 9. ročníka"
-            )
+        self._vypln_znamky_rocnika(6, "uspokojivé", "1 - výborný")
+        self._safe_click(self.page.get_by_text("7. ročník", exact=True), "7. ročník")
+        self._vypln_znamky_rocnika(7, "menej uspokojivé", "3 - dobrý")
+        self._safe_click(self.page.get_by_text("8. ročník", exact=True), "8. ročník")
+        self._vypln_znamky_rocnika(8, "veľmi dobré", "2 - chválitebný")
+        self._safe_click(self.page.get_by_text("9. ročník", exact=True), "9. ročník")
+        self._vypln_znamky_rocnika(9, "veľmi dobré", "1 - výborný")
 
         self._click_dalej("Ďalej - známky")
 

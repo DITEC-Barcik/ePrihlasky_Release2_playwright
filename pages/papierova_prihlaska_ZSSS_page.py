@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 
 
@@ -43,12 +43,13 @@ class PapierovaPrihlaskaZSSS(BasePage):
             nazov_kroku
         )
 
-    def _odstran_predmety(self, pocet: int, nazov_prvku: str):
-        for _ in range(pocet):
-            self._safe_click(
-                self.page.get_by_role("button", name="Odstrániť").nth(1),
-                nazov_prvku
-            )
+    def _odstran_predmety(self, nazov_prvku: str):
+        odstranit = self.page.get_by_role("button", name="Odstrániť").filter(visible=True)
+        # Ponechá sa len prvý predmet (správanie), počet predmetov sa na portáli mení.
+        while odstranit.count() > 1:
+            pocet = odstranit.count()
+            self._safe_click(odstranit.nth(1), nazov_prvku)
+            expect(odstranit).to_have_count(pocet - 1)
 
     def click_on_pridaj_prihlasku(self, kolo: str):
         self.page.wait_for_load_state("networkidle")
@@ -110,7 +111,7 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "Krajina"
         )
         self._safe_click(
-            self.page.locator("#adresaTPKrajina").get_by_text(self.KRAJINA_LABEL, exact=True),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name=self.KRAJINA_LABEL, exact=True),
             "Slovenská republika"
         )
 
@@ -158,12 +159,12 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "Pridať odbor"
         )
         self._safe_fill(
-            self.page.locator("#fulltext-input-SS"),
+            self.page.get_by_role("combobox", name="Hľadať školu, obec alebo adresu"),
             "stredná škola pre AT",
-            "Názov školy alebo jej adresa"
+            "Hľadať školu, obec alebo adresu"
         )
         self._safe_click(
-            self.page.locator("#fulltext-input-SS-button"),
+            self.page.get_by_role("button", name="Hľadať", exact=True),
             "Hľadať školu"
         )
         pridat = self.page.locator("button.pridat-do-prihlasky")
@@ -278,7 +279,7 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "29",
             "Hodnotenie 6. ročník"
         )
-        self._odstran_predmety(18, "Odstrániť predmet zo 6. ročníka")
+        self._odstran_predmety("Odstrániť predmet zo 6. ročníka")
 
         self._safe_click(
             self.page.get_by_text("7. ročník"),
@@ -289,7 +290,7 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "30",
             "Hodnotenie 7. ročník"
         )
-        self._odstran_predmety(18, "Odstrániť predmet zo 7. ročníka")
+        self._odstran_predmety("Odstrániť predmet zo 7. ročníka")
 
         self._safe_click(
             self.page.get_by_text("8. ročník"),
@@ -300,7 +301,7 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "31",
             "Hodnotenie 8. ročník"
         )
-        self._odstran_predmety(18, "Odstrániť predmet z 8. ročníka")
+        self._odstran_predmety("Odstrániť predmet z 8. ročníka")
 
         self._safe_click(
             self.page.get_by_text("9. ročník"),
@@ -311,7 +312,7 @@ class PapierovaPrihlaskaZSSS(BasePage):
             "29",
             "Hodnotenie 9. ročník"
         )
-        self._odstran_predmety(18, "Odstrániť predmet z 9. ročníka")
+        self._odstran_predmety("Odstrániť predmet z 9. ročníka")
 
         self._click_dalej("Ďalej - známky")
 
