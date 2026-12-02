@@ -141,7 +141,6 @@ def _expect_competitions(page: Page) -> None:
         _expect_text(sutaze, text, msg)
 
 
-@pytest.mark.regres2kolo
 def test_prihlaska_na_SS_2_kolo(page: Page, person_data) -> None:
     data = person_data
     helper = Helper()
@@ -208,7 +207,6 @@ def test_prihlaska_na_SS_2_kolo(page: Page, person_data) -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_doplnenie_prilohy_na_SS_2_kolo(page: Page) -> None:
     helper = Helper()
     mail = Mail()

@@ -28,8 +28,6 @@ password=os.getenv("EPRIHLASKY_RIADITEL_PASSWORD")
 
 
 
-@pytest.mark.regres2kolo
-
 def test_pridanie_papierovej_prihlasky_SS_riaditelom_ZS_2_kolo(page: Page) -> None:
 
     data = Data.generate_unique_person(min_age=15, max_age=17)
@@ -193,7 +191,6 @@ def test_pridanie_papierovej_prihlasky_SS_riaditelom_ZS_2_kolo(page: Page) -> No
     expect(page.locator("#vyucovaciJazykVZSSuhrnZiadost")).to_contain_text("Slovenský")
 
     expect(page.locator("#vysledky-vzdelavania-suhrn")).to_be_visible()
-
     expect(page.locator("#sutaze-suhrn")).to_contain_text("Súťaž Ferova dvanástka Bez umiestnenia - okresná Iné Školský rok: 2021/2022")
 
     expect(page.locator(".panel-content-prilohy")).to_be_visible()

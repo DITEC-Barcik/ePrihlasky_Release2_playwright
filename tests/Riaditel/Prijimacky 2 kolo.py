@@ -39,7 +39,6 @@ def _assert_equal(actual: str, expected: str, message: str) -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_prihlaska_na_SS_2_kolo_prijimacky(page: Page) -> None:
     data = Data.generate_unique_person(min_age=15, max_age=17)
     login = LoginPage(page)
@@ -88,7 +87,6 @@ def test_prihlaska_na_SS_2_kolo_prijimacky(page: Page) -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_prijimacky_odoslanie_sprav(page: Page) -> None:
     login = LoginPage(page)
     prijimacky = Prijimacky(page)
@@ -213,7 +211,6 @@ def test_prijimacky_odoslanie_sprav(page: Page) -> None:
     prijimacky.stiahni_body()
 
 
-@pytest.mark.regres2kolo
 def test_porovnaj_body_pdf_vizualne() -> None:
     compare_pdf_visual(
         actual_pdf="data/downloads/bodyDownloaded.pdf",
@@ -232,7 +229,6 @@ def test_porovnaj_body_pdf_vizualne() -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_porovnaj_body_pdf_textovo() -> None:
     compare_pdf_text(
         actual_pdf="data/downloads/bodyDownloaded.pdf",
@@ -248,7 +244,6 @@ def test_porovnaj_body_pdf_textovo() -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_porovnaj_pozvanka_pdf_vizualne() -> None:
     compare_pdf_visual(
         actual_pdf="data/downloads/pozvankaDownloaded.pdf",
@@ -268,7 +263,6 @@ def test_porovnaj_pozvanka_pdf_vizualne() -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_porovnaj_pozvanka_pdf_textovo() -> None:
     compare_pdf_text(
         actual_pdf="data/downloads/pozvankaDownloaded.pdf",

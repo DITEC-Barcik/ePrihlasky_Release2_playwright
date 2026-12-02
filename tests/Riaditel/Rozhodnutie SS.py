@@ -70,8 +70,6 @@ def test_rozhodnutie_SS(page: Page) -> None:
     expect(page.locator("#sub-riaditel-rozhodnutia")).to_contain_text("Rozhodnuté o prijatí")
 
 
-@pytest.mark.regres1kolo
-@pytest.mark.regres2kolo
 def test_odvolanie_SS(page: Page) -> None:
     login = LoginPage(page)
     rozhodnutie = RozhodnutieSS(page)

@@ -46,7 +46,6 @@ def _assert_in_options(actual: str, expected_options: list[str], message: str) -
     )
 
 
-@pytest.mark.regres2kolo
 def test_vytvorenie_konfliktu_2_kolo(page: Page, person_data) -> None:
     data = person_data
     helper = Helper()
@@ -109,7 +108,6 @@ def test_vytvorenie_konfliktu_2_kolo(page: Page, person_data) -> None:
     )
 
 
-@pytest.mark.regres2kolo
 def test_vyriesenie_konfliktu_2_kolo(page: Page) -> None:
     login = LoginPage(page)
     mail = Mail()

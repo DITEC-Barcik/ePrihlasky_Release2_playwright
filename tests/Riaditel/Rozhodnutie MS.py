@@ -71,8 +71,6 @@ def test_rozhodnutie_MS(page: Page) -> None:
     expect(page.locator("#sub-riaditel-rozhodnutia")).to_contain_text("Pre rozhodnutie nebolo žiadané doručenie poštou ani do eDesk.")
     expect(page.locator("#sub-riaditel-rozhodnutia")).to_contain_text("Rozhodnuté o prijatí")
 
-@pytest.mark.regres1kolo
-@pytest.mark.regres2kolo
 def test_odvolanie_MS(page: Page) -> None:
     login = LoginPage(page)
     rozhodnutie = RozhodnutieMS(page)

@@ -138,7 +138,6 @@ def _expect_summary_results_and_competitions(page: Page) -> None:
     _expect_text(competitions, "Školský rok: 2024/2025", "V súhrne chýba školský rok súťaže.")
 
 
-@pytest.mark.regres2kolo
 def test_pridanie_papierovej_prihlasky_SS(page: Page) -> None:
     data = Data.generate_unique_person(min_age=15, max_age=17)
     login = LoginPage(page)

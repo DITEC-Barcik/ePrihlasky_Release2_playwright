@@ -11,7 +11,6 @@ riad_username1 = os.getenv("EPRIHLASKY_RIADITEL_USERNAME")
 riad_password1 = os.getenv("EPRIHLASKY_RIADITEL_PASSWORD")
 
 
-@pytest.mark.regres2kolo
 def test_otvorenie_a_vymazanie_odboru_2_kolo(page: Page) -> None:
     login = LoginPage(page)
     odbor = Odbory(page)
@@ -74,7 +73,6 @@ def test_otvorenie_a_vymazanie_odboru_2_kolo(page: Page) -> None:
     odbor.odstran_odbor()
 
 
-@pytest.mark.regres1kolo
 def test_pridanie_a_vymazanie_odboru_1_kolo(page: Page) -> None:
     login = LoginPage(page)
     odbor = Odbory(page)

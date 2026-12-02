@@ -10,8 +10,6 @@ from pages.vyveska_page import VyveskaMS
 username = os.getenv("EPRIHLASKY_ZZ_USERNAME")
 password = os.getenv("EPRIHLASKY_ZZ_PASSWORD")
 
-@pytest.mark.regres1kolo
-@pytest.mark.regres2kolo
 def test_vyveska_ZS(page: Page) -> None:
     login = LoginPage(page)
     logout = LogoutPage(page)
