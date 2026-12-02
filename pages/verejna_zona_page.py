@@ -16,32 +16,17 @@ class VerejnaZona(BasePage):
         )
         self.page.wait_for_load_state("load")
 
-    def _hladat_podla_nazvu(self, nazov: str) -> None:
-        self._safe_check(
-            self.page.get_by_role("radio", name="Hľadať podľa názvu školy"),
-            "Hľadať podľa názvu školy"
-        )
+    def _hladat_skolu(self, nazov: str) -> None:
         self._safe_fill(
-            self.page.get_by_role("textbox", name="Názov školy alebo jej adresa *"),
+            self.page.get_by_role("combobox", name="Hľadať školu, obec alebo adresu"),
             nazov,
-            "Názov školy alebo jej adresa"
+            "Hľadať školu, obec alebo adresu"
         )
         self._safe_click(
-            self.page.get_by_role("button", name="Hľadať"),
+            self.page.get_by_role("button", name="Hľadať", exact=True),
             "Hľadať"
         )
         self.page.wait_for_load_state("networkidle")
-
-    def _hladat_SS(self, nazov: str) -> None:
-        self._safe_fill(
-            self.page.locator("#fulltext-input-SS"),
-            nazov,
-            "Fulltext strednej školy"
-        )
-        self._safe_click(
-            self.page.locator("#fulltext-input-SS-button"),
-            "Hľadať strednú školu"
-        )
 
     def _click_info(self, eduid: str) -> None:
         self._safe_click(
@@ -78,12 +63,7 @@ class VerejnaZona(BasePage):
     def vyhladaj_skolu(self, nazov: str, eduid: str, typ: str):
         self._click_on_najst_skolu()
         self._click_typ_skoly(typ)
-
-        if typ == self.TYP_SS:
-            self._hladat_SS(nazov)
-        else:
-            self._hladat_podla_nazvu(nazov)
-
+        self._hladat_skolu(nazov)
         self._click_info(eduid)
         self.page.wait_for_load_state("networkidle")
 
