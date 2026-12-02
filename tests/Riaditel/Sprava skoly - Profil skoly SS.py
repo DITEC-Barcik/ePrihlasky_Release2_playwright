@@ -88,24 +88,26 @@ def _expect_ss_public_profile_first_version(page: Page) -> None:
     _expect_text(locator, "Multifunkčné vonkajšie ihrisko", "Vo verejnom profile chýba prvý údaj o ihrisku.")
     _expect_text(locator, "Nie", "Vo verejnom profile chýba očakávaná hodnota 'Nie'.")
 
+    # Stránka obsahuje aj skryté ikonky 'check' mimo profilu (napr. prázdny výsledok vyhľadávania).
+    profil = page.locator(".profil-skoly-modal")
     _expect_visible(
-        page.get_by_text("check").first,
+        profil.get_by_text("check").first,
         "Vo verejnom profile sa nezobrazuje prvá ikonka 'check'."
     )
     _expect_visible(
-        page.locator("div[class='category'] div:nth-child(3) span:nth-child(1)"),
+        profil.locator("div[class='category'] div:nth-child(3) span:nth-child(1)"),
         "Vo verejnom profile sa nezobrazuje očakávaný indikátor digitálneho vybavenia."
     )
     _expect_visible(
-        page.locator("div:nth-child(4) > .material-icons"),
+        profil.locator("div:nth-child(4) > .material-icons"),
         "Vo verejnom profile sa nezobrazuje 4. ikonka kategórie."
     )
     _expect_visible(
-        page.locator("div:nth-child(5) > .material-icons"),
+        profil.locator("div:nth-child(5) > .material-icons"),
         "Vo verejnom profile sa nezobrazuje 5. ikonka kategórie."
     )
     _expect_visible(
-        page.locator("div:nth-child(6) > .material-icons"),
+        profil.locator("div:nth-child(6) > .material-icons"),
         "Vo verejnom profile sa nezobrazuje 6. ikonka kategórie."
     )
 
@@ -124,24 +126,25 @@ def _expect_ss_public_profile_second_version(page: Page) -> None:
     )
     _expect_text(locator, "Áno", "Vo verejnom profile chýba očakávaná hodnota 'Áno'.")
 
+    profil = page.locator(".profil-skoly-modal")
     _expect_visible(
-        page.get_by_text("check").first,
+        profil.get_by_text("check").first,
         "Vo verejnom profile sa nezobrazuje prvá ikonka 'check' po druhej úprave."
     )
     _expect_visible(
-        page.get_by_text("check").nth(1),
+        profil.get_by_text("check").nth(1),
         "Vo verejnom profile sa nezobrazuje druhá ikonka 'check' po druhej úprave."
     )
     _expect_visible(
-        page.get_by_text("check").nth(2),
+        profil.get_by_text("check").nth(2),
         "Vo verejnom profile sa nezobrazuje tretia ikonka 'check' po druhej úprave."
     )
     _expect_visible(
-        page.get_by_text("check").nth(3),
+        profil.get_by_text("check").nth(3),
         "Vo verejnom profile sa nezobrazuje štvrtá ikonka 'check' po druhej úprave."
     )
     _expect_visible(
-        page.get_by_text("check").nth(4),
+        profil.get_by_text("check").nth(4),
         "Vo verejnom profile sa nezobrazuje piata ikonka 'check' po druhej úprave."
     )
 
