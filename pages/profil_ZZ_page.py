@@ -93,7 +93,7 @@ class ProfilZZ(BasePage):
             "Krajina"
         )
         self._safe_click(
-            self.page.locator("#adresaTPKrajina").get_by_text(self.KRAJINA_LABEL, exact=True),
+            self.page.locator("#adresaTPKrajina").get_by_role("option", name=self.KRAJINA_LABEL, exact=True),
             self.KRAJINA_LABEL
         )
         self._safe_fill(
