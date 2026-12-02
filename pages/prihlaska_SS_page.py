@@ -10,6 +10,7 @@ class PrihlaskaSS(BasePage):
     SUBOR_PRILOHA = "./data/Dokument.pdf"
     ADRESA = "Prvej SNR 33/23"
     ADRESA_LABEL = "Prvej SNR 33/23, 90701, Myjava, Myjava"
+    EDUID_ZS = "910021625"
 
     def __init__(self, page: Page):
         super().__init__(page)
@@ -277,6 +278,40 @@ class PrihlaskaSS(BasePage):
         )
         self._click_dalej("Ďalej - návšteva školy")
 
+    def step_5_ziak_navsteva_ZS_na_Slovensku(self):
+        self._safe_check(
+            self.page.locator("#prichodZiakaRadio_option_0"),
+            "Zo ZŠ na Slovensku"
+        )
+        eduid = self.page.get_by_role("textbox", name="EDUID základnej školy")
+        self._safe_fill(eduid, self.EDUID_ZS, "EDUID základnej školy")
+        eduid.press("Tab")
+        self._safe_select(
+            self.page.get_by_role("combobox", name="Ročník"),
+            "9.",
+            "Ročník"
+        )
+        self._safe_fill(
+            self.page.get_by_role("textbox", name="Trieda"),
+            "9.A",
+            "Trieda"
+        )
+        self._safe_select(
+            self.page.get_by_role("combobox", name="Rok školskej dochádzky"),
+            "9",
+            "Rok školskej dochádzky"
+        )
+        self._safe_fill(
+            self.page.get_by_role("combobox", name="Vyučovací jazyk v základnej škole"),
+            "slovenský",
+            "Vyučovací jazyk v základnej škole"
+        )
+        self._safe_click(
+            self.page.locator("#vyucovaciJazykVZakladnejSkoleSKAutocomplete").get_by_role("option", name="slovenský", exact=True),
+            "slovenský"
+        )
+        self._click_dalej("Ďalej - ZŠ na Slovensku")
+
     def _vypln_znamky_rocnika(self, rocnik: int, spravanie: str, anglictina: str):
         self._safe_select(
             self.page.get_by_label(f"Hodnotenie pre: Správanie ({rocnik}. ročník)"),
@@ -307,13 +342,17 @@ class PrihlaskaSS(BasePage):
         self._click_dalej("Ďalej - známky")
 
     def step_7_sutaze(self):
+        self.pridat_sutaz("Zumba")
+        self._click_dalej("Ďalej - súťaže")
+
+    def pridat_sutaz(self, nazov: str):
         self._safe_click(
             self.page.locator("#btn-pridat-sutaz"),
             "Pridať súťaž"
         )
         self._safe_fill(
             self.page.locator("#input-modalNazovSutazeText"),
-            "Zumba",
+            nazov,
             "Názov súťaže"
         )
 
@@ -343,7 +382,6 @@ class PrihlaskaSS(BasePage):
             self.page.locator("button.btn-pridat:visible"),
             "Pridať súťaž"
         )
-        self._click_dalej("Ďalej - súťaže")
 
     def step_8_prilohy(self):
         self._upload_prilohy(1, "Príloha - Vysvedčenie zo 6. ročníka")
@@ -353,6 +391,21 @@ class PrihlaskaSS(BasePage):
         self._upload_prilohy(5, "Príloha - Olympiáda alebo súťaž Zumba")
         self._upload_prilohy(6, "Príloha - Potvrdenie o zdravotnej spôsobilosti (stredná škola)")
 
+        self._click_dalej("Ďalej - prílohy")
+
+    def nahraj_prilohu(self, nazov: str):
+        hlavicky = self.page.locator(".priloha-header")
+        expect(hlavicky.first, "Na kroku Pridať prílohy sa nezobrazili prílohy.").to_be_visible()
+        index = next(i for i, text in enumerate(hlavicky.all_inner_texts()) if nazov in text) + 1
+        self._upload_prilohy(index, f"Príloha - {nazov}")
+        expect(
+            self.page.get_by_role("group", name="Pridať prílohy").get_by_role("button", name=f"{nazov} Nahrané"),
+            f"Príloha {nazov} sa nenahrala."
+        ).to_be_visible()
+
+    def step_8_prilohy_ZS_na_Slovensku(self):
+        self.nahraj_prilohu("Olympiáda / súťaž: Zumba")
+        self.nahraj_prilohu("Potvrdenie o zdravotnej spôsobilosti (stredná škola)")
         self._click_dalej("Ďalej - prílohy")
 
     def click_on_odoslat_prihlasku(self):
